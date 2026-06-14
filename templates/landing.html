@@ -97,4 +97,38 @@
     </div>
 </section>
 
+<div class="video-modal" id="videoModal">
+    <div class="video-modal-backdrop" id="videoModalBackdrop"></div>
+    <div class="video-modal-content">
+        <button class="video-modal-close" id="videoModalClose">&times;</button>
+        <div class="video-modal-player">
+            <iframe id="videoModalIframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    var modal = document.getElementById('videoModal');
+    var iframe = document.getElementById('videoModalIframe');
+    var videoUrl = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+
+    document.querySelector('.btn-ghost').addEventListener('click', function(e) {
+        e.preventDefault();
+        iframe.src = videoUrl;
+        modal.classList.add('active');
+    });
+
+    function closeModal() {
+        modal.classList.remove('active');
+        iframe.src = '';
+    }
+
+    document.getElementById('videoModalClose').addEventListener('click', closeModal);
+    document.getElementById('videoModalBackdrop').addEventListener('click', closeModal);
+})();
+</script>
 {% endblock %}
